@@ -1,0 +1,22 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: realtime-stt
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/stt_db}
+    username: ${DB_USER:stt_user}
+    password: ${DB_PASSWORD:stt_password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+gemini:
+  api-key: ${GEMINI_API_KEY:AQ.Ab8RN6LcM4CBfL7BB9zF5LKLV7YL0-U96dxkvcAHK8ZafOfC1A}
+  model: ${GEMINI_MODEL:models/gemini-2.5-flash-native-audio-preview-12-2025}
+  ws-url: ${GEMINI_WS_URL:wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent}

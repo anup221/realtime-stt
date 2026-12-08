@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Procucev Real-Time Multilingual STT</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">🎙️</div>
+            <div>
+                <h1>Procucev Speech-to-Text</h1>
+                <p class="subtitle">Real-time Multilingual Transcription (Hindi + English) &amp; CRUD History</p>
+            </div>
+        </div>
+        <div class="status-pills">
+            <span id="healthBadge" class="badge badge-muted">Checking server...</span>
+        </div>
+    </header>
+
+    <main class="workspace-grid">
+        <!-- Left Column: Live Transcription Studio -->
+        <section class="card studio-card">
+            <div class="card-header">
+                <h2>Live Transcription Studio</h2>
+                <span id="timerLabel" class="timer">00:00</span>
+            </div>
+
+            <div class="controls-row">
+                <label class="field">
+                    <span>Session Title (optional)</span>
+                    <input id="sessionTitle" type="text" maxlength="200" placeholder="e.g., Team standup Hinglish notes" />
+                </label>
+                <label class="field">
+                    <span>Spoken Languages</span>
+                    <select id="languageSelect">
+                        <option value="Hindi + English" selected>Auto (Hindi + English)</option>
+                        <option value="Hinglish (Hindi in Roman + English)">Hinglish (Roman + English)</option>
+                        <option value="Hindi (Devanagari)">Hindi (हिन्दी)</option>
+                        <option value="English">English</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="mic-bar">
+                <button id="recordBtn" class="btn btn-primary" type="button">
+                    <span id="recordDot" class="dot"></span>
+                    <span id="recordBtnText">Start Live Recording</span>
+                </button>
+                <div class="meter-wrap" title="Microphone input level">
+                    <div id="micMeter" class="meter-fill"></div>
+                </div>
+                <span id="wsState" class="ws-state">Idle</span>
+            </div>
+
+            <label class="field transcript-field">
+                <span>Live Transcript (auto-saved when you stop)</span>
+                <textarea id="liveTranscript" rows="10" placeholder="Click 'Start Live Recording' and speak in Hindi, English, or Hinglish..."></textarea>
+            </label>
+
+            <div class="studio-actions">
+                <button id="speakLiveBtn" class="btn btn-secondary" type="button">🔊 Read Aloud (TTS)</button>
+                <button id="copyLiveBtn" class="btn btn-secondary" type="button">📋 Copy</button>
+                <button id="saveManualBtn" class="btn btn-accent" type="button">💾 Save Transcript</button>
+                <button id="clearLiveBtn" class="btn btn-ghost" type="button">Clear</button>
+            </div>
+        </section>
+
+        <!-- Right Column: CRUD History Dashboard -->
+        <section class="card history-card">
+            <div class="card-header">
+                <h2>Transcription History</h2>
+                <button id="newNoteBtn" class="btn btn-secondary btn-sm" type="button">+ New Entry</button>
+            </div>
+
+            <div class="search-row">
+                <input id="searchInput" type="search" placeholder="Search transcripts by title, text, or language..." />
+                <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+            </div>
+
+            <div id="historyList" class="history-list">
+                <p class="empty-state">Loading transcriptions...</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Create / Edit Modal -->
+<div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel card">
+        <div class="card-header">
+            <h3 id="modalTitle">Edit Transcription</h3>
+            <button id="closeModalBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
+        </div>
+        <form id="editForm" class="modal-form">
+            <input type="hidden" id="editId" />
+            <label class="field">
+                <span>Title</span>
+                <input id="editTitle" type="text" maxlength="200" placeholder="Transcription title" />
+            </label>
+            <label class="field">
+                <span>Languages</span>
+                <input id="editLanguages" type="text" maxlength="80" value="Hindi + English" />
+            </label>
+            <label class="field">
+                <span>Content</span>
+                <textarea id="editContent" rows="7" required placeholder="Transcript text..."></textarea>
+            </label>
+            <div class="modal-actions">
+                <button id="cancelModalBtn" class="btn btn-ghost" type="button">Cancel</button>
+                <button class="btn btn-primary" type="submit">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
